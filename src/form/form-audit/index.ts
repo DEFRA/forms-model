@@ -594,7 +594,8 @@ export const messageSchema = Joi.object<AuditMessage>()
               AuditEventMessageType.IDENTITY_INCORRECT_CODE_LOCKOUT,
               AuditEventMessageType.IDENTITY_ACCOUNT_DELETION,
               AuditEventMessageType.IDENTITY_EMAIL_ADDRESS_UPDATED,
-              AuditEventMessageType.IDENTITY_PHONE_NUMBER_UPDATED
+              AuditEventMessageType.IDENTITY_PHONE_NUMBER_UPDATED,
+              AuditEventMessageType.IDENTITY_ACCOUNT_RECOVERED
             ),
           then: identityMessageData
         },

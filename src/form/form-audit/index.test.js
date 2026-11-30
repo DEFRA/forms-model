@@ -223,4 +223,45 @@ describe('schema tests', () => {
       expect(() => Joi.attempt(message, messageSchema)).not.toThrow()
     })
   })
+
+  describe('IDENTITY_ACCOUNT_RECOVERED', () => {
+    const message = {
+      schemaVersion: 1,
+      category: 'AUTHENTICATION',
+      source: 'FORMS_IDENTITY',
+      type: 'IDENTITY_ACCOUNT_RECOVERED',
+      entityId: 'acc-1',
+      createdAt: '2026-11-25T10:00:00.000Z',
+      createdBy: {
+        id: 'acc-1',
+        displayName: 'new@example.com'
+      },
+      data: {
+        accountId: 'acc-1',
+        uid: 'interaction-uid',
+        phone: '+447700900123',
+        changed: {
+          old: 'old@example.com',
+          new: 'new@example.com'
+        }
+      },
+      messageCreatedAt: '2026-11-25T10:00:00.000Z'
+    }
+
+    it('should validate IDENTITY_ACCOUNT_RECOVERED events', () => {
+      expect(() =>
+        Joi.attempt(message, messageSchema, { abortEarly: false })
+      ).not.toThrow()
+    })
+
+    it('should reject an IDENTITY_ACCOUNT_RECOVERED event with an unknown data field', () => {
+      expect(() =>
+        Joi.attempt(
+          { ...message, data: { ...message.data, unknown: 'value' } },
+          messageSchema,
+          { abortEarly: false }
+        )
+      ).toThrow('"data.unknown" is not allowed')
+    })
+  })
 })

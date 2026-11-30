@@ -612,6 +612,18 @@ export interface IdentityPhoneNumberUpdatedMessage extends IdentityMessageBase {
   data: IdentityMessageData
 }
 
+/**
+ * A user who could not access the email address on their account proved
+ * they hold the account's phone number and changed the email address.
+ * `data.phone` is the phone number the security code was sent to, and
+ * `data.changed` holds the old and new email addresses.
+ */
+export interface IdentityAccountRecoveredMessage extends IdentityMessageBase {
+  category: AuditEventMessageCategory.AUTHENTICATION
+  type: AuditEventMessageType.IDENTITY_ACCOUNT_RECOVERED
+  data: IdentityMessageData
+}
+
 export type AuditMessage =
   | FormCreatedMessage
   | FormTitleUpdatedMessage
@@ -661,6 +673,7 @@ export type AuditMessage =
   | IdentityAccountDeletionMessage
   | IdentityEmailAddressUpdatedMessage
   | IdentityPhoneNumberUpdatedMessage
+  | IdentityAccountRecoveredMessage
 
 export interface AuditEvent {
   message: AuditMessage
