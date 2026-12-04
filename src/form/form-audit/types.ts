@@ -3,7 +3,8 @@ import {
   type AuditEventMessageSchemaVersion,
   type AuditEventMessageSource,
   type AuditEventMessageType,
-  type FormDefinitionRequestType
+  type FormDefinitionRequestType,
+  type IdentityRecoveryNotMatchedReason
 } from '~/src/form/form-audit/enums.js'
 import { type Output } from '~/src/form/form-definition/types.js'
 import { type FormMetadataContact } from '~/src/form/form-metadata/types.js'
@@ -267,6 +268,7 @@ export interface IdentityMessageData {
     old: string
     new: string
   }
+  reason?: IdentityRecoveryNotMatchedReason
 }
 
 export interface FormsBackupRequestedMessageData {
@@ -624,6 +626,19 @@ export interface IdentityAccountRecoveredMessage extends IdentityMessageBase {
   data: IdentityMessageData
 }
 
+/**
+ * The email address and phone number entered to recover an account did not
+ * match an account, so no security code was sent. `data.uid` is the
+ * interaction and `data.reason` says which detail did not match. The details
+ * as entered are not included: they are unverified and may belong to someone
+ * else.
+ */
+export interface IdentityRecoveryDetailsNotMatchedMessage extends IdentityMessageBase {
+  category: AuditEventMessageCategory.AUTHENTICATION
+  type: AuditEventMessageType.IDENTITY_RECOVERY_DETAILS_NOT_MATCHED
+  data: IdentityMessageData
+}
+
 export type AuditMessage =
   | FormCreatedMessage
   | FormTitleUpdatedMessage
@@ -674,6 +689,7 @@ export type AuditMessage =
   | IdentityEmailAddressUpdatedMessage
   | IdentityPhoneNumberUpdatedMessage
   | IdentityAccountRecoveredMessage
+  | IdentityRecoveryDetailsNotMatchedMessage
 
 export interface AuditEvent {
   message: AuditMessage

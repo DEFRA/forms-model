@@ -5,7 +5,8 @@ import {
   AuditEventMessageSchemaVersion,
   AuditEventMessageSource,
   AuditEventMessageType,
-  FormDefinitionRequestType
+  FormDefinitionRequestType,
+  IdentityRecoveryNotMatchedReason
 } from '~/src/form/form-audit/enums.js'
 import {
   type AuditEvent,
@@ -371,7 +372,11 @@ export const identityMessageData = Joi.object<IdentityMessageData>().keys({
   changed: Joi.object({
     old: Joi.string().required(),
     new: Joi.string().required()
-  }).optional()
+  }).optional(),
+  // Why the details entered to recover an account did not match an account
+  reason: Joi.string()
+    .valid(...Object.values(IdentityRecoveryNotMatchedReason))
+    .optional()
 })
 
 export function formChangesMessageData<T, U extends FormMessageChangesData>(
@@ -595,7 +600,8 @@ export const messageSchema = Joi.object<AuditMessage>()
               AuditEventMessageType.IDENTITY_ACCOUNT_DELETION,
               AuditEventMessageType.IDENTITY_EMAIL_ADDRESS_UPDATED,
               AuditEventMessageType.IDENTITY_PHONE_NUMBER_UPDATED,
-              AuditEventMessageType.IDENTITY_ACCOUNT_RECOVERED
+              AuditEventMessageType.IDENTITY_ACCOUNT_RECOVERED,
+              AuditEventMessageType.IDENTITY_RECOVERY_DETAILS_NOT_MATCHED
             ),
           then: identityMessageData
         },
