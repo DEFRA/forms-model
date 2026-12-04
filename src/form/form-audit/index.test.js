@@ -264,4 +264,49 @@ describe('schema tests', () => {
       ).toThrow('"data.unknown" is not allowed')
     })
   })
+
+  describe('IDENTITY_RECOVERY_DETAILS_NOT_MATCHED', () => {
+    const message = {
+      schemaVersion: 1,
+      category: 'AUTHENTICATION',
+      source: 'FORMS_IDENTITY',
+      type: 'IDENTITY_RECOVERY_DETAILS_NOT_MATCHED',
+      entityId: 'interaction-uid',
+      createdAt: '2026-12-03T10:00:00.000Z',
+      createdBy: {
+        id: 'interaction-uid',
+        displayName: 'interaction-uid'
+      },
+      data: {
+        uid: 'interaction-uid',
+        reason: 'PHONE_NOT_MATCHED'
+      },
+      messageCreatedAt: '2026-12-03T10:00:00.000Z'
+    }
+
+    it.each(['EMAIL_NOT_FOUND', 'PHONE_NOT_MATCHED'])(
+      'should validate IDENTITY_RECOVERY_DETAILS_NOT_MATCHED events with reason %s',
+      (reason) => {
+        expect(() =>
+          Joi.attempt(
+            { ...message, data: { ...message.data, reason } },
+            messageSchema,
+            { abortEarly: false }
+          )
+        ).not.toThrow()
+      }
+    )
+
+    it('should reject an IDENTITY_RECOVERY_DETAILS_NOT_MATCHED event with an unknown reason', () => {
+      expect(() =>
+        Joi.attempt(
+          { ...message, data: { ...message.data, reason: 'UNKNOWN' } },
+          messageSchema,
+          { abortEarly: false }
+        )
+      ).toThrow(
+        '"data.reason" must be one of [EMAIL_NOT_FOUND, PHONE_NOT_MATCHED]'
+      )
+    })
+  })
 })

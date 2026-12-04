@@ -75,7 +75,19 @@ export enum AuditEventMessageType {
   IDENTITY_ACCOUNT_DELETION = 'IDENTITY_ACCOUNT_DELETION',
   IDENTITY_EMAIL_ADDRESS_UPDATED = 'IDENTITY_EMAIL_ADDRESS_UPDATED',
   IDENTITY_PHONE_NUMBER_UPDATED = 'IDENTITY_PHONE_NUMBER_UPDATED',
-  IDENTITY_ACCOUNT_RECOVERED = 'IDENTITY_ACCOUNT_RECOVERED'
+  IDENTITY_ACCOUNT_RECOVERED = 'IDENTITY_ACCOUNT_RECOVERED',
+  IDENTITY_RECOVERY_DETAILS_NOT_MATCHED = 'IDENTITY_RECOVERY_DETAILS_NOT_MATCHED'
+}
+
+/**
+ * Why the email address and phone number entered to recover an account did
+ * not match an account. The user is shown the same answer for both, so the
+ * recovery form cannot be used to find out which email addresses have an
+ * account. The reason is only recorded for reporting.
+ */
+export enum IdentityRecoveryNotMatchedReason {
+  EMAIL_NOT_FOUND = 'EMAIL_NOT_FOUND',
+  PHONE_NOT_MATCHED = 'PHONE_NOT_MATCHED'
 }
 
 export enum FormDefinitionRequestType {
