@@ -206,6 +206,8 @@ export const ComponentTypes: readonly ComponentDef[] = Object.freeze([
     options: {},
     schema: {}
   },
+  // Cast is required by tsc to stop the payment `options` type widening the array
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
   {
     name: 'PaymentField',
     title: 'Payment field',
