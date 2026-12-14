@@ -27,10 +27,9 @@ export enum SigninMetricName {
   IncorrectCodeEntered = 'IncorrectCodeEntered',
   AccountDeletion = 'AccountDeletion',
   EmailAddressUpdate = 'EmailAddressUpdate',
-  PhoneNumberUpdate = 'PhoneNumberUpdate'
-  // Add these when 'forgotten details' journey is implemented
-  // ForgottenDetailsJourney = 'ForgottenDetailsJourney',
-  // PhoneNumberNotAssociatedWithAccount = 'PhoneNumberNotAssociatedWithAccount'
+  PhoneNumberUpdate = 'PhoneNumberUpdate',
+  AccountRecoveryJourney = 'AccountRecoveryJourney',
+  AccountRecoveryDetailsNotMatched = 'AccountRecoveryDetailsNotMatched'
 }
 
 export enum CopyAnswersMetricName {
