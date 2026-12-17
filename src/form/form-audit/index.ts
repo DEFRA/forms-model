@@ -18,6 +18,7 @@ import {
   type DlqActionMessageData,
   type EntitlementMessageData,
   type ExcelGenerationMessageData,
+  type FormCopiedMessageData,
   type FormCreatedMessageData,
   type FormDefinitionS3Meta,
   type FormFileDownloadedMessageData,
@@ -99,6 +100,16 @@ export const formCreatedMessageData = formMessageDataBase
   })
   .required()
   .description('Message data schema for when a form is created')
+
+export const formCopiedMessageData = formMessageDataBase
+  .append<FormCopiedMessageData>({
+    title: titleSchema,
+    organisation: organisationSchema,
+    teamName: teamNameSchema,
+    teamEmail: teamEmailSchema
+  })
+  .required()
+  .description('Message data schema for when a form is copied')
 
 export const formDefinitionS3Meta = Joi.object<FormDefinitionS3Meta>()
   .keys({
@@ -659,6 +670,13 @@ export const messageSchema = Joi.object<AuditMessage>()
           is: Joi.string()
             .trim()
             .valid(AuditEventMessageType.FORM_OPTION_UPDATED),
+          then: formChangesMessageData<
+            FormOptionChanges,
+            FormOptionUpdatedMessageData
+          >(formOptionChanges)
+        },
+        {
+          is: Joi.string().trim().valid(AuditEventMessageType.FORM_COPIED),
           then: formChangesMessageData<
             FormOptionChanges,
             FormOptionUpdatedMessageData

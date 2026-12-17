@@ -1,6 +1,7 @@
 import { type FormStatus } from '~/src/common/enums.js'
 import {
   type CopyAnswersMetricName,
+  type CopyFormMetricName,
   type CopyPageMetricName,
   type FormMetricName,
   type FormMetricType,
@@ -76,6 +77,7 @@ export type FunctionalAreaMetricName =
   | SigninMetricName
   | CopyAnswersMetricName
   | CopyPageMetricName
+  | CopyFormMetricName
 
 export interface FunctionalAreaTimelineMetric {
   type: FormMetricType.TimelineMetric

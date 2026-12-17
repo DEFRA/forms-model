@@ -27,6 +27,13 @@ export interface FormCreatedMessageData extends FormMessageDataBase {
   teamEmail: string
 }
 
+export interface FormCopiedMessageData extends FormMessageDataBase {
+  title: string
+  organisation: string
+  teamName: string
+  teamEmail: string
+}
+
 export interface FormTitleChanges {
   title: string
 }
@@ -454,6 +461,12 @@ export interface FormMigratedMessage extends ManagerMessageBase {
   type: AuditEventMessageType.FORM_MIGRATED
 }
 
+export interface FormCopiedMessage extends ManagerMessageBase {
+  category: AuditEventMessageCategory.FORM
+  type: AuditEventMessageType.FORM_COPIED
+  data: FormCopiedMessageData
+}
+
 export interface FormUpdatedMessage extends ManagerMessageBase {
   category: AuditEventMessageCategory.FORM
   type: AuditEventMessageType.FORM_UPDATED
@@ -662,6 +675,7 @@ export type AuditMessage =
   | FormDraftDeletedMessage
   | FormMigratedMessage
   | FormUpdatedMessage
+  | FormCopiedMessage
   | FormOfflineUpdatedMessage
   | FormOptionUpdatedMessage
   | EntitlementCreatedMessage
