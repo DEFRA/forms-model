@@ -17,7 +17,8 @@ export enum FormMetricName {
 
 export enum FunctionalAreaType {
   Signin = 'Signin',
-  CopyAnswers = 'CopyAnswers'
+  CopyAnswers = 'CopyAnswers',
+  CopyPage = 'CopyPage'
 }
 
 export enum SigninMetricName {
@@ -35,4 +36,8 @@ export enum SigninMetricName {
 export enum CopyAnswersMetricName {
   CopyAnswersSubmission = 'CopyAnswersSubmission',
   CopyAnswersForm = 'CopyAnswersForm'
+}
+
+export enum CopyPageMetricName {
+  CopyPage = 'CopyPage'
 }
