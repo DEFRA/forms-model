@@ -39,5 +39,6 @@ export enum CopyAnswersMetricName {
 }
 
 export enum CopyPageMetricName {
-  CopyPage = 'CopyPage'
+  CopyPage = 'CopyPage',
+  CopyPageTopForm = 'CopyPageTopForm'
 }
