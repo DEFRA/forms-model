@@ -103,7 +103,10 @@ export const formCreatedMessageData = formMessageDataBase
 
 export const formCopiedMessageData = formMessageDataBase
   .append<FormCopiedMessageData>({
+    formId: idSchema,
     title: titleSchema,
+    sourceFormId: idSchema,
+    sourceTitle: titleSchema,
     organisation: organisationSchema,
     teamName: teamNameSchema,
     teamEmail: teamEmailSchema
@@ -677,10 +680,7 @@ export const messageSchema = Joi.object<AuditMessage>()
         },
         {
           is: Joi.string().trim().valid(AuditEventMessageType.FORM_COPIED),
-          then: formChangesMessageData<
-            FormOptionChanges,
-            FormOptionUpdatedMessageData
-          >(formOptionChanges)
+          then: formCopiedMessageData
         }
       ],
       otherwise: Joi.forbidden()
