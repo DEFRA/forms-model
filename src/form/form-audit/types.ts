@@ -32,6 +32,7 @@ export interface FormCopiedMessageData extends FormMessageDataBase {
   title: string
   sourceFormId: string
   sourceTitle: string
+  sourceStatus: string
   organisation: string
   teamName: string
   teamEmail: string

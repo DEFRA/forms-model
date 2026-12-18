@@ -82,6 +82,7 @@ export type FunctionalAreaMetricName =
 export interface FunctionalAreaTimelineMetric {
   type: FormMetricType.TimelineMetric
   formId?: string
+  formStatus?: FormStatus
   metricName: FunctionalAreaMetricName
   metricValue: number
   metricContext?: {
@@ -93,6 +94,11 @@ export interface FunctionalAreaTimelineMetric {
 export interface FunctionalAreaTotalMetric {
   count: number
   countsPerForm?: Record<string, number>
+  /**
+   * Counts per form, split by form status (e.g. the status of the source form for 'copy form').
+   * Only present for metrics where the status is known.
+   */
+  countsPerFormStatus?: Record<string, Partial<Record<FormStatus, number>>>
 }
 
 export interface FunctionalAreaTotalsMetric {

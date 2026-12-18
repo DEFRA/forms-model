@@ -1,5 +1,6 @@
 import Joi from 'joi'
 
+import { FormStatus } from '~/src/common/enums.js'
 import { emailAddressNoUnicodeSchema } from '~/src/form/form-editor/index.js'
 import {
   type FormMetadata,
@@ -42,6 +43,10 @@ export const slugSchema = Joi.string()
   .pattern(/^[a-z0-9-]+$/, { name: 'letters, numbers and hyphens only' })
   .required()
   .description('URL-friendly identifier used in form paths')
+
+export const formStatusSchema = Joi.string()
+  .valid(FormStatus.Draft, FormStatus.Live)
+  .required()
 
 export const organisationSchema = Joi.string()
   .valid(...organisations)

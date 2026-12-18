@@ -1,6 +1,6 @@
 import Joi from 'joi'
 
-import { FormStatus } from '~/src/common/enums.js'
+import { formStatusSchema } from '~/src/form/form-metadata/index.js'
 import {
   ConditionEvaluationOutcome,
   SecurityQuestionsEnum,
@@ -153,7 +153,7 @@ export const saveAndExitMessageData = Joi.object<SaveAndExitMessageData>()
     form: Joi.object({
       id: Joi.string().required(),
       title: Joi.string().required(),
-      status: Joi.string().valid(FormStatus.Draft, FormStatus.Live).required(),
+      status: formStatusSchema,
       isPreview: Joi.boolean().required(),
       baseUrl: Joi.string().required()
     }).label('SaveAndExitForm'),
@@ -174,7 +174,7 @@ export const saveAndExitV2MessageData = Joi.object<SaveAndExitV2MessageData>()
     form: Joi.object({
       id: Joi.string().required(),
       title: Joi.string().required(),
-      status: Joi.string().valid(FormStatus.Draft, FormStatus.Live).required(),
+      status: formStatusSchema,
       isPreview: Joi.boolean().required(),
       baseUrl: Joi.string().required(),
       language: Joi.string().optional()

@@ -65,6 +65,7 @@ import { emailAddressNoUnicodeSchema } from '~/src/form/form-editor/index.js'
 import {
   contactSchema,
   emailResponseTimeSchema,
+  formStatusSchema,
   idSchema,
   notificationEmailAddressSchema,
   offlineSchema,
@@ -107,6 +108,7 @@ export const formCopiedMessageData = formMessageDataBase
     title: titleSchema,
     sourceFormId: idSchema,
     sourceTitle: titleSchema,
+    sourceStatus: formStatusSchema,
     organisation: organisationSchema,
     teamName: teamNameSchema,
     teamEmail: teamEmailSchema
