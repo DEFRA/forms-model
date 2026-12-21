@@ -135,6 +135,7 @@ export const privacyNoticeFields: MultiAuditFieldConfig[] = [
 export const alwaysValidEvents = new Set<string>([
   AuditEventMessageType.FORM_CREATED,
   AuditEventMessageType.FORM_UPDATED,
+  AuditEventMessageType.FORM_COPIED,
   AuditEventMessageType.FORM_LIVE_CREATED_FROM_DRAFT,
   AuditEventMessageType.FORM_DRAFT_CREATED_FROM_LIVE,
   AuditEventMessageType.FORM_DRAFT_DELETED,
