@@ -156,8 +156,8 @@ describe('consolidation', () => {
       expect(alwaysValidEvents.has(eventType)).toBe(true)
     })
 
-    it('should have exactly 13 always valid events', () => {
-      expect(alwaysValidEvents.size).toBe(13)
+    it('should have exactly 14 always valid events', () => {
+      expect(alwaysValidEvents.size).toBe(14)
     })
 
     it.each([
