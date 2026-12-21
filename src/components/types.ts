@@ -275,6 +275,7 @@ export interface DatePartsFieldComponent extends DateFieldBase {
   type: ComponentType.DatePartsField
   options: DateFieldBase['options'] & {
     condition?: string
+    customValidationMessage?: string
   }
 }
 
